@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useState } from "react";
+import React, { Fragment, useEffect, useRef, useState } from "react";
 import Button from "@components/Button";
 import CarouselImage from "@assets/images/carousel_pizza.png";
 import ProductCard from "@components/ProductCard";
@@ -15,6 +15,7 @@ const srcFor = (name) => images["/src/assets/images/" + name];
 
 const Home = () => {
     const add = useCartStore((s) => s.add);
+    const menuRef = useRef(null);
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
@@ -69,14 +70,20 @@ const Home = () => {
                 <div className="carousel__content">
                     <h2>Probá nuestra NUEVA Margarita</h2>
                     <p>Con albahaca fresca y recién salida del horno :)</p>
-                    <Button>Pedir ahora</Button>
+                    <Button
+                        onClick={() =>
+                            menuRef.current?.scrollIntoView({ behavior: "smooth" })
+                        }
+                    >
+                        Pedir ahora
+                    </Button>
                 </div>
                 <div className="carousel__image">
                     <img src={CarouselImage} alt="Imagen de pizza margarita con fondo" />
                 </div>
             </div>
 
-            <div className="menu">
+            <div className="menu" ref={menuRef}>
                 <h3>Menú</h3>
                 <p>¿Qué vas a pedir hoy?</p>
 

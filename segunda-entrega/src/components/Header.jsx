@@ -18,7 +18,12 @@ const Header = ({ onCartButtonClick }) => {
                     {count}
                 </Badge>
             </TextButton>
-            <div className="logo-container">
+            <div
+                className="logo-container"
+                onClick={() => navigate("/")}
+                role="button"
+                aria-label="Ir al inicio"
+            >
                 <img src="/images/logo.png" alt={"Mmmenú logo"}/>
                 <LogoText>
                     Mmmenú
