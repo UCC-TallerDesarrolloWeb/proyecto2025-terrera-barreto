@@ -1,19 +1,35 @@
+// Importa las fuentes Bevan, Inter y Poppins desde Google Fonts.
 @import url('https://fonts.googleapis.com/css2?family=Bevan:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 
+// Selecciona todos los elementos de la página.
 * {
+// Incluye bordes y rellenos dentro del ancho y alto declarados.
   box-sizing: border-box;
+// Quita el margen predeterminado de todos los elementos.
   margin: 0;
+// Quita el relleno predeterminado de todos los elementos.
   padding: 0;
+// Cierra las reglas aplicadas a todos los elementos.
 }
 
+// Selecciona el cuerpo de la página.
 body {
+// Establece una altura mínima igual a la altura de la ventana.
   min-height: 100vh;
+// Aplica la tipografía Inter con sans-serif como respaldo.
   font-family: 'Inter', sans-serif;
+// Asigna un fondo crema muy claro al cuerpo.
   background: #fffcf7;
+// Asigna el color de texto negro al cuerpo.
   color: #111;
+// Suaviza el dibujo de las fuentes en sistemas WebKit.
   -webkit-font-smoothing: antialiased;
 
+// Selecciona los enlaces dentro del cuerpo.
   a {
+// Hace que los enlaces hereden el color del texto circundante.
     color: inherit;
+// Cierra las reglas aplicadas a los enlaces.
   }
+// Cierra las reglas generales del cuerpo.
 }

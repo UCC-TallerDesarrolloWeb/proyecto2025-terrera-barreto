@@ -1,291 +1,587 @@
+// Define la variable del color principal de la marca.
 $brand: #E86B45;
+// Define la variable del color gris para textos secundarios.
 $muted: #5e5e61;
 
+// Selecciona el contenedor principal del carrusel.
 .carousel {
+// Hace que el carrusel ocupe todo el ancho disponible.
   width: 100%;
+// Ajusta la altura del carrusel al tamaño de su contenido.
   height: fit-content;
+// Deja un espacio de 24 píxeles debajo del carrusel.
   margin-bottom: 24px;
+// Activa el layout flexible para acomodar los elementos hijos.
   display: flex;
+// Separa los elementos hijos con una distancia de 20 píxeles.
   gap: 20px;
 
+// Selecciona el bloque de contenido textual del carrusel.
   &__content {
+// Establece que el bloque ocupe el 55% del ancho del carrusel.
     width: 55%;
+// Activa el layout flexible dentro del bloque de contenido.
     display: flex;
+// Coloca los elementos del contenido uno debajo del otro.
     flex-direction: column;
+// Centra verticalmente el contenido dentro del bloque.
     justify-content: center;
 
+// Selecciona el título dentro del contenido del carrusel.
     h2 {
+// Aplica la tipografía Inter con sans-serif como respaldo.
       font-family: "Inter", sans-serif;
+// Fija el tamaño de la fuente del título en 42 píxeles.
       font-size: 42px;
+// Separa el título del siguiente elemento con 10 píxeles.
       margin-bottom: 10px;
+// Eleva el título en el orden de apilamiento de la página.
       z-index: 1;
+// Cierra las reglas aplicadas al título.
     }
 
+// Selecciona los párrafos dentro del contenido del carrusel.
     p {
+// Aplica la tipografía Inter con sans-serif como respaldo.
       font-family: "Inter", sans-serif;
+// Fija el tamaño de la fuente del párrafo en 22 píxeles.
       font-size: 22px;
+// Establece el peso de la fuente en 500.
       font-weight: 500;
+// Asigna el color gris oscuro al texto del párrafo.
       color: #3f3f3f;
+// Separa el párrafo del siguiente elemento con 16 píxeles.
       margin-bottom: 16px;
+// Cierra las reglas aplicadas a los párrafos.
     }
+// Cierra las reglas del bloque de contenido.
   }
 
+// Selecciona el bloque de imagen del carrusel.
   &__image {
+// Establece que el bloque ocupe el 40% del ancho del carrusel.
     width: 40%;
+// Activa el layout flexible para centrar la imagen.
     display: flex;
+// Empuja el bloque de imagen hacia el lado derecho.
     margin-left: auto;
 
+// Selecciona la imagen dentro del bloque.
     img {
+// Hace que la imagen ocupe todo el ancho de su contenedor.
       width: 100%;
+// Centra la imagen automáticamente dentro del contenedor.
       margin: auto;
+// Cierra las reglas aplicadas a la imagen.
     }
+// Cierra las reglas del bloque de imagen.
   }
 
+// Aplica estilos cuando la pantalla tiene 625 píxeles o menos.
   @media (max-width: 625px) {
+// Apila el contenido y la imagen en una columna.
     flex-direction: column;
 
+// Selecciona el bloque de contenido dentro de la media query.
     &__content {
+// Hace que el contenido ocupe todo el ancho disponible.
       width: 100%;
+// Cierra las reglas del contenido en pantallas pequeñas.
     }
 
+// Selecciona el bloque de imagen dentro de la media query.
     &__image {
+// Oculta la imagen en pantallas pequeñas.
       display: none;
+// Cierra las reglas de la imagen en pantallas pequeñas.
     }
+// Cierra la media query de 625 píxeles.
   }
+// Cierra las reglas generales del carrusel.
 }
 
+// Selecciona el contenedor del menú.
 .menu {
+// Activa el layout flexible para organizar sus hijos.
   display: flex;
+// Coloca los elementos del menú en una columna.
   flex-direction: column;
+// Hace que el menú ocupe todo el ancho disponible.
   width: 100%;
+// Limita el ancho máximo del menú a 920 píxeles.
   max-width: 920px;
+// Centra el menú horizontalmente con márgenes automáticos.
   margin: 0 auto;
 
+// Selecciona los títulos de sección del menú.
   h3 {
+// Aplica la tipografía Inter con sans-serif como respaldo.
     font-family: "Inter", sans-serif;
+// Fija el tamaño de la fuente del título en 24 píxeles.
     font-size: 24px;
+// Establece el peso de la fuente en 600.
     font-weight: 600;
+// Cierra las reglas aplicadas a los títulos.
   }
 
+// Selecciona los párrafos dentro del menú.
   p {
+// Aplica la tipografía Inter con sans-serif como respaldo.
     font-family: "Inter", sans-serif;
+// Fija el tamaño de la fuente del párrafo en 16 píxeles.
     font-size: 16px;
+// Establece el peso de la fuente en 500.
     font-weight: 500;
+// Aplica el color gris de la variable muted al texto.
     color: $muted;
+// Separa el párrafo del siguiente elemento con 16 píxeles.
     margin-bottom: 16px;
+// Cierra las reglas aplicadas a los párrafos.
   }
+// Cierra las reglas generales del menú.
 }
 
+// Selecciona el contenedor de la grilla de productos.
 .products {
+// Hace que la grilla ocupe todo el ancho disponible.
   width: 100%;
+// Activa el layout de grilla para acomodar los productos.
   display: grid;
+// Define tres columnas de igual ancho en la grilla.
   grid-template-columns: repeat(3, 1fr);
+// Define dos filas de 520 píxeles cada una.
   grid-template-rows: 520px 520px;
+// Deja un espacio de 20 píxeles entre las celdas de la grilla.
   gap: 20px;
+// Deja un espacio de 40 píxeles debajo de la grilla.
   margin-bottom: 40px;
 
+// Aplica estilos cuando la pantalla tiene 906 píxeles o menos.
   @media (max-width: 906px) {
+// Reduce la grilla a dos columnas de igual ancho.
     grid-template-columns: repeat(2, 1fr);
+// Define tres filas de 620 píxeles cada una.
     grid-template-rows: repeat(3, 620px);
+// Cierra la media query de 906 píxeles.
   }
 
+// Aplica estilos cuando la pantalla tiene 875 píxeles o menos.
   @media (max-width: 875px) {
+// Ajusta las tres filas a 600 píxeles de altura.
     grid-template-rows: repeat(3, 600px);
+// Cierra la media query de 875 píxeles.
   }
 
+// Aplica estilos cuando la pantalla tiene 760 píxeles o menos.
   @media (max-width: 760px) {
+// Ajusta las tres filas a 550 píxeles de altura.
     grid-template-rows: repeat(3, 550px);
+// Cierra la media query de 760 píxeles.
   }
 
+// Aplica estilos cuando la pantalla tiene 680 píxeles o menos.
   @media (max-width: 680px) {
+// Ajusta las tres filas a 530 píxeles de altura.
     grid-template-rows: repeat(3, 530px);
+// Cierra la media query de 680 píxeles.
   }
 
+// Aplica estilos cuando la pantalla tiene 640 píxeles o menos.
   @media (max-width: 640px) {
+// Ajusta las tres filas a 540 píxeles de altura.
     grid-template-rows: repeat(3, 540px);
+// Cierra la media query de 640 píxeles.
   }
 
+// Aplica estilos cuando la pantalla tiene 560 píxeles o menos.
   @media (max-width: 560px) {
+// Reduce la grilla a una sola columna.
     grid-template-columns: 1fr;
+// Define una única fila de 640 píxeles de altura.
     grid-template-rows: 640px;
+// Cierra la media query de 560 píxeles.
   }
 
+// Aplica estilos cuando la pantalla tiene 500 píxeles o menos.
   @media (max-width: 500px) {
+// Ajusta la fila única a 600 píxeles de altura.
     grid-template-rows: 600px;
+// Cierra la media query de 500 píxeles.
   }
 
+// Aplica estilos cuando la pantalla tiene 450 píxeles o menos.
   @media (max-width: 450px) {
+// Ajusta la fila única a 540 píxeles de altura.
     grid-template-rows: 540px;
+// Cierra la media query de 450 píxeles.
   }
 
+// Aplica estilos cuando la pantalla tiene 380 píxeles o menos.
   @media (max-width: 380px) {
+// Ajusta la fila única a 500 píxeles de altura.
     grid-template-rows: 500px;
+// Cierra la media query de 380 píxeles.
   }
+// Cierra las reglas generales de la grilla de productos.
 }
 
+// Selecciona el bloque que muestra el estado de los productos.
 .products__status {
+// Aplica un relleno interno de 16 píxeles en todos los lados.
   padding: 16px;
+// Dibuja un borde discontinuo semitransparente de 1 píxel.
   border: 1px dashed rgba(0, 0, 0, 0.2);
+// Redondea las esquinas del bloque con 12 píxeles de radio.
   border-radius: 12px;
+// Asigna el color de texto gris oscuro.
   color: #333;
+// Aplica la tipografía Inter con sans-serif como respaldo.
   font-family: "Inter", sans-serif;
+// Aplica márgenes de 12 píxeles arriba y abajo y 20 píxeles a los lados.
   margin: 12px 0 20px;
 
+// Selecciona la variante de error del estado de productos.
   &--error {
+// Pinta el borde de rojo para indicar un error.
     border-color: #c20f0f;
+// Pinta el texto de rojo para indicar un error.
     color: #c20f0f;
+// Aplica un fondo rojo claro para resaltar el error.
     background: #ffecec;
+// Cierra las reglas de la variante de error.
   }
+// Cierra las reglas generales del estado de productos.
 }
 
-.purchases {
+// Selecciona el contenedor de la sección legal.
+.legal {
+// Hace que la sección ocupe todo el ancho disponible.
   width: 100%;
+// Limita el ancho máximo de la sección a 920 píxeles.
+  max-width: 920px;
+// Centra la sección horizontalmente con márgenes automáticos.
+  margin: 0 auto;
+// Aplica relleno de 24 píxeles arriba y 48 píxeles abajo.
+  padding: 24px 0 48px;
+// Aplica la tipografía Inter con sans-serif como respaldo.
+  font-family: "Inter", sans-serif;
+
+// Selecciona el título de la sección legal.
+  h2 {
+// Fija el tamaño de la fuente del título en 28 píxeles.
+    font-size: 28px;
+// Establece el peso de la fuente en 600.
+    font-weight: 600;
+// Separa el título del siguiente elemento con 16 píxeles.
+    margin-bottom: 16px;
+// Cierra las reglas aplicadas al título.
+  }
+
+// Selecciona los párrafos de la sección legal.
+  p {
+// Aplica el color gris de la variable muted al texto.
+    color: $muted;
+// Establece la altura de línea en 1.6 para mejorar la lectura.
+    line-height: 1.6;
+// Separa cada párrafo del siguiente con 12 píxeles.
+    margin-bottom: 12px;
+// Cierra las reglas aplicadas a los párrafos.
+  }
+
+// Selecciona el enlace para volver de la sección legal.
+  &__back {
+// Hace que el enlace se comporte como un bloque en línea.
+    display: inline-block;
+// Separa el enlace del contenido anterior con 16 píxeles.
+    margin-top: 16px;
+// Aplica el color de la marca al enlace.
+    color: $brand;
+// Establece el peso de la fuente en 600.
+    font-weight: 600;
+// Subraya el texto del enlace.
+    text-decoration: underline;
+// Cierra las reglas aplicadas al enlace de retorno.
+  }
+// Cierra las reglas generales de la sección legal.
+}
+
+// Selecciona el contenedor de la sección de compras.
+.purchases {
+// Hace que la sección ocupe todo el ancho disponible.
+  width: 100%;
+// Hace que la sección ocupe todo el alto disponible.
   height: 100%;
+// Activa el layout flexible para organizar sus hijos.
   display: flex;
+// Coloca los elementos de la sección en una columna.
   flex-direction: column;
+// Aplica relleno lateral de 16 píxeles e inferior de 24 píxeles.
   padding: 0 16px 24px 16px;
 
+// Selecciona el título de la sección de compras.
   h2 {
+// Aplica la tipografía Inter con sans-serif como respaldo.
     font-family: "Inter", sans-serif;
+// Fija el tamaño de la fuente del título en 28 píxeles.
     font-size: 28px;
+// Establece el peso de la fuente en 600.
     font-weight: 600;
+// Aplica márgenes de 12 píxeles arriba y 16 píxeles abajo.
     margin: 12px 0 16px 0;
+// Cierra las reglas aplicadas al título.
   }
 
+// Selecciona el mensaje mostrado cuando no hay compras.
   &__empty {
+// Hace que el mensaje ocupe todo el ancho disponible.
     width: 100%;
+// Permite que el mensaje crezca y ocupe el espacio restante.
     flex: 1;
+// Activa el layout flexible para centrar el mensaje.
     display: flex;
+// Centra verticalmente el mensaje dentro del contenedor.
     align-items: center;
+// Centra horizontalmente el mensaje dentro del contenedor.
     justify-content: center;
+// Aplica la tipografía Inter con sans-serif como respaldo.
     font-family: "Inter", sans-serif;
+// Aplica el color gris de la variable muted al mensaje.
     color: $muted;
+// Cierra las reglas del mensaje de compras vacías.
   }
 
+// Selecciona la grilla donde se muestran las compras.
   &__grid {
+// Hace que la grilla ocupe todo el ancho disponible.
     width: 100%;
+// Activa el layout de grilla para acomodar las tarjetas.
     display: grid;
+// Define una sola columna en la grilla.
     grid-template-columns: 1fr;
+// Deja un espacio de 16 píxeles entre las tarjetas.
     gap: 16px;
 
+// Aplica estilos cuando la pantalla tiene al menos 680 píxeles.
     @media (min-width: 680px) {
+// Muestra dos columnas de igual ancho en la grilla.
       grid-template-columns: 1fr 1fr;
+// Cierra la media query de 680 píxeles.
     }
 
+// Aplica estilos cuando la pantalla tiene al menos 1080 píxeles.
     @media (min-width: 1080px) {
+// Muestra tres columnas de igual ancho en la grilla.
       grid-template-columns: 1fr 1fr 1fr;
+// Cierra la media query de 1080 píxeles.
     }
+// Cierra las reglas de la grilla de compras.
   }
+// Cierra las reglas generales de la sección de compras.
 }
 
+// Selecciona la tarjeta que representa una compra.
 .purchase-card {
+// Aplica un fondo crema claro a la tarjeta.
   background: #fff6e7;
+// Redondea las esquinas de la tarjeta con 18 píxeles de radio.
   border-radius: 18px;
+// Aplica una sombra suave alrededor de la tarjeta.
   box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+// Aplica un relleno interno de 14 píxeles en todos los lados.
   padding: 14px;
+// Activa el layout flexible para organizar el contenido de la tarjeta.
   display: flex;
+// Coloca los elementos de la tarjeta en una columna.
   flex-direction: column;
+// Separa los elementos internos con 10 píxeles.
   gap: 10px;
 
+// Selecciona la cabecera de la tarjeta de compra.
   &__header {
+// Activa el layout de grilla para distribuir la cabecera.
     display: grid;
+// Define una columna flexible y otra del ancho del contenido.
     grid-template-columns: 1fr auto;
+// Alinea los elementos de la grilla en su parte superior.
     align-items: start;
+// Deja un espacio de 8 píxeles entre los elementos de la cabecera.
     gap: 8px;
 
+// Selecciona el título dentro de la cabecera.
     h4 {
+// Quita cualquier margen predeterminado del título.
       margin: 0;
+// Aplica la tipografía Poppins con sans-serif como respaldo.
       font-family: "Poppins", sans-serif;
+// Fija el tamaño de la fuente del título en 18 píxeles.
       font-size: 18px;
+// Establece el peso de la fuente en 500.
       font-weight: 500;
+// Cierra las reglas aplicadas al título de la cabecera.
     }
 
+// Selecciona el texto secundario dentro de la cabecera.
     span {
+// Aplica la tipografía Inter con sans-serif como respaldo.
       font-family: "Inter", sans-serif;
+// Aplica el color gris de la variable muted al texto.
       color: $muted;
+// Fija el tamaño de la fuente en 14 píxeles.
       font-size: 14px;
+// Cierra las reglas aplicadas al texto de la cabecera.
     }
+// Cierra las reglas de la cabecera de la tarjeta.
   }
 
+// Selecciona el bloque de metadatos de la compra.
   &__meta {
+// Activa el layout flexible para organizar los metadatos.
     display: flex;
+// Apila los metadatos en una columna.
     flex-direction: column;
+// Separa los metadatos con 4 píxeles.
     gap: 4px;
 
+// Selecciona el texto pequeño dentro de los metadatos.
     small {
+// Aplica la tipografía Inter con sans-serif como respaldo.
       font-family: "Inter", sans-serif;
+// Aplica el color gris de la variable muted al texto.
       color: $muted;
+// Cierra las reglas aplicadas al texto pequeño.
     }
+// Cierra las reglas del bloque de metadatos.
   }
 
+// Selecciona la lista de artículos de la compra.
   &__items {
+// Activa el layout flexible para organizar los artículos.
     display: flex;
+// Apila los artículos en una columna.
     flex-direction: column;
+// Separa los artículos con 8 píxeles.
     gap: 8px;
+// Cierra las reglas de la lista de artículos.
   }
 
+// Selecciona cada artículo dentro de la compra.
   &__item {
+// Activa el layout de grilla para distribuir el artículo.
     display: grid;
+// Define columnas para miniatura, información y valor.
     grid-template-columns: 56px 1fr auto;
+// Separa las columnas con 10 píxeles.
     gap: 10px;
+// Alinea las columnas verticalmente al centro.
     align-items: center;
+// Cierra las reglas aplicadas a cada artículo.
   }
 
+// Selecciona la miniatura del artículo comprado.
   &__thumb {
+// Fija el ancho de la miniatura en 56 píxeles.
     width: 56px;
+// Fija el alto de la miniatura en 56 píxeles.
     height: 56px;
+// Recorta la imagen para cubrir el espacio disponible.
     object-fit: cover;
+// Redondea las esquinas de la miniatura con 10 píxeles de radio.
     border-radius: 10px;
+// Aplica un fondo gris semitransparente como respaldo.
     background: rgba(0, 0, 0, 0.06);
+// Cierra las reglas aplicadas a la miniatura.
   }
 
+// Selecciona el bloque de información del artículo.
   &__item-info {
+// Activa el layout flexible para organizar la información.
     display: flex;
+// Apila los datos del artículo en una columna.
     flex-direction: column;
 
+// Selecciona el nombre destacado del artículo.
     strong {
+// Aplica la tipografía Poppins con sans-serif como respaldo.
       font-family: "Poppins", sans-serif;
+// Fija el tamaño de la fuente del nombre en 16 píxeles.
       font-size: 16px;
+// Cierra las reglas aplicadas al nombre del artículo.
     }
 
+// Selecciona el texto secundario del artículo.
     span {
+// Aplica la tipografía Inter con sans-serif como respaldo.
       font-family: "Inter", sans-serif;
+// Aplica el color gris de la variable muted al texto.
       color: $muted;
+// Fija el tamaño de la fuente en 14 píxeles.
       font-size: 14px;
+// Cierra las reglas aplicadas al texto del artículo.
     }
+// Cierra las reglas del bloque de información del artículo.
   }
 
+// Selecciona el bloque derecho de cada artículo.
   &__item-right {
+// Activa el layout flexible para organizar el bloque.
     display: flex;
+// Apila los elementos del bloque en una columna.
     flex-direction: column;
+// Alinea los elementos del bloque hacia la derecha.
     align-items: flex-end;
+// Aplica la tipografía Inter con sans-serif como respaldo.
     font-family: "Inter", sans-serif;
+// Fija el tamaño de la fuente en 14 píxeles.
     font-size: 14px;
+// Cierra las reglas aplicadas al bloque derecho del artículo.
   }
 
+// Selecciona el bloque de totales de la compra.
   &__totals {
+// Activa el layout de grilla para distribuir los totales.
     display: grid;
+// Define una columna flexible y otra del ancho del contenido.
     grid-template-columns: 1fr auto;
+// Separa las columnas con 8 píxeles.
     gap: 8px;
+// Alinea las columnas verticalmente al centro.
     align-items: center;
+// Dibuja una línea discontinua superior semitransparente.
     border-top: 1px dashed rgba(0, 0, 0, 0.15);
+// Deja un espacio interno superior de 8 píxeles.
     padding-top: 8px;
 
+// Selecciona cada bloque de datos dentro de los totales.
     div {
+// Activa el layout flexible para organizar los datos.
       display: flex;
+// Apila los datos del total en una columna.
       flex-direction: column;
+// Aplica la tipografía Inter con sans-serif como respaldo.
       font-family: "Inter", sans-serif;
 
+// Selecciona la etiqueta del total.
       span {
+// Aplica el color gris de la variable muted a la etiqueta.
         color: $muted;
+// Fija el tamaño de la fuente de la etiqueta en 14 píxeles.
         font-size: 14px;
+// Cierra las reglas aplicadas a la etiqueta del total.
       }
 
+// Selecciona el importe destacado del total.
       h5 {
+// Quita cualquier margen predeterminado del importe.
         margin: 0;
+// Fija el tamaño de la fuente del importe en 18 píxeles.
         font-size: 18px;
+// Establece el peso de la fuente en 700.
         font-weight: 700;
+// Cierra las reglas aplicadas al importe del total.
       }
+// Cierra las reglas de cada bloque de datos de los totales.
     }
+// Cierra las reglas del bloque de totales de la compra.
   }
+// Cierra las reglas generales de la tarjeta de compra.
 }

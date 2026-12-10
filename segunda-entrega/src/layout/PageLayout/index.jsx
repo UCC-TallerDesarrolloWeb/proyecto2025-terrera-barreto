@@ -1,26 +1,35 @@
-import React, { useState } from "react";
-import PageContainer from "@components/PageContainer";
-import Header from "@components/Header";
-import Footer from "@components/Footer";
-import { Outlet } from "react-router-dom";
-import Cart from "@components/Cart";
+import PageContainer from "@components/PageContainer"; // importa el contenedor general de la página
+import Header from "@components/Header"; // importa la cabecera
+import Footer from "@components/Footer"; // importa el pie de página
+import { Outlet } from "react-router-dom"; // importa el componente que muestra la ruta activa
+import Cart from "@components/Cart"; // importa el carrito
+import { useCartUI } from "@context/CartUIContext"; // importa el hook del estado de la interfaz del carrito
 
-const PageLayout = () => {
-    const [showCart, setShowCart] = useState(false);
+const PageLayout = () => { // define el layout compartido por las páginas
+    const { showCart } = useCartUI(); // lee si el carrito debe mostrarse
 
-    return (
+    return ( // devuelve la estructura común de la página
+        // envuelve toda la página en el contenedor general
         <PageContainer>
-            <Header onCartButtonClick={() => setShowCart(true)}/>
+            {/* muestra la cabecera */}
+            <Header/>
+            {/* agrupa el contenido propio de cada ruta */}
             <section className="page-content">
+                {/* renderiza el componente de la ruta activa */}
                 <Outlet/>
+                {/* cierra la sección de contenido */}
             </section>
+            {/* muestra el pie de página */}
             <Footer/>
 
+            {/* dibuja el carrito solo cuando está abierto */}
             {showCart && (
-                <Cart setShowCart={setShowCart}/>
+                // renderiza el componente del carrito
+                <Cart/>
             )}
+            {/* cierra el contenedor general */}
         </PageContainer>
-    );
-};
+    ); // cierra el retorno
+}; // cierra el layout
 
-export default PageLayout;
+export default PageLayout; // exporta el layout por defecto
