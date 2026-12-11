@@ -1,7 +1,11 @@
 // Importa Link para crear enlaces internos entre rutas.
 import { Link } from "react-router-dom";
 
-// Declara el componente Footer, el pie de página.
+/**
+ * Pie de página con datos de contacto, políticas y copyright.
+ * @method Footer
+ * @return {JSX.Element} Pie de página.
+ */
 const Footer = () => {
     // Devuelve la estructura JSX del pie de página.
     return (

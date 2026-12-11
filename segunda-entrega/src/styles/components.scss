@@ -987,6 +987,17 @@ $text: #000;
 // cierra .error-text
 }
 
+// aviso de error dentro de la tarjeta, que tiene fondo claro
+.product-card .error-text {
+  // rojo de la paleta usado por los demás estados de error
+  color: #c20f0f;
+  // fondo rojo claro de la paleta para resaltar el aviso
+  background: #ffecec;
+  // borde rojo de la paleta, manteniendo el mismo formato que los demás avisos
+  border-color: #c20f0f;
+// cierra el aviso de error de la tarjeta
+}
+
 // grupo de opciones de pago
 .payment-fieldset {
   // quita el borde del fieldset

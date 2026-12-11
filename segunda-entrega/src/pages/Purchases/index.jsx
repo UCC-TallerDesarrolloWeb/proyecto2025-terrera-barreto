@@ -1,11 +1,22 @@
 import { useEffect, useMemo, useState } from "react"; // Importa los hooks useEffect, useMemo y useState de React.
 import { readPurchases } from "@/utils/purchasesStorage"; // Importa la función que lee las compras guardadas.
 
+/**
+ * Página que muestra el historial de compras guardadas.
+ * @method Purchases
+ * @return {JSX.Element} Historial de compras.
+ */
 const Purchases = () => { // Componente que muestra el historial de compras.
     const [purchases, setPurchases] = useState([]); // Estado con la lista de compras leídas del almacenamiento.
 
     useEffect(() => { // Al montar, carga las compras y escucha cambios desde otras pestañas.
         setPurchases(readPurchases()); // Lee las compras guardadas y las pone en el estado.
+        /**
+         * Sincroniza la lista de compras cuando cambia desde otra pestaña.
+         * @method onStorage
+         * @param {StorageEvent} e - Evento de cambio en el almacenamiento.
+         * @return {void}
+         */
         const onStorage = (e) => { // Manejador del evento "storage" de otras pestañas.
             if (e.key === "purchases") { // Sólo reacciona cuando cambia la clave de compras.
                 setPurchases(readPurchases()); // Vuelve a leer el almacenamiento y actualiza la lista.
@@ -95,7 +106,7 @@ const Purchases = () => { // Componente que muestra el historial de compras.
                                         </div>
                                         {/* Cierra los importes de la fila. */}
                                     </div>
-                                ))}
+                                ))} {/* cierra el mapeo de items */}
                             </div>
                             {/* Cierra la lista de productos comprados. */}
 

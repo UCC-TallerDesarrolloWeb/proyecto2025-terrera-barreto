@@ -3,7 +3,18 @@ import { useState } from "react";
 // Importa Button para el botón de agregar al carrito.
 import Button from "@components/Button";
 
-// Declara ProductCard y recibe los datos del producto y la acción para agregarlo.
+/**
+ * Tarjeta de un producto con selector de tamaño y botón para agregarlo al carrito.
+ * @method ProductCard
+ * @param {Object} props - Propiedades de la tarjeta.
+ * @param {number} props.id - Identificador único del producto.
+ * @param {string} props.name - Nombre del producto.
+ * @param {string} props.image - URL de la imagen del producto.
+ * @param {string} props.description - Descripción del producto.
+ * @param {Object} props.sizes - Tamaños disponibles con sus precios.
+ * @param {Function} props.onButtonClick - Acción que recibe el tamaño elegido.
+ * @return {JSX.Element} Tarjeta del producto.
+ */
 const ProductCard = ({
     // Identificador único del producto.
     id,
@@ -20,6 +31,8 @@ const ProductCard = ({
 }) => {
     // Estado local con el tamaño elegido; empieza sin ninguno.
     const [selectedSize, setSelectedSize] = useState(null);
+    // Estado local con el mensaje de error al intentar agregar sin elegir tamaño.
+    const [sizeError, setSizeError] = useState("");
 
     // Devuelve la tarjeta del producto.
     return (
@@ -32,8 +45,11 @@ const ProductCard = ({
             {/* Muestra la descripción del producto. */}
             <p className="product-card__description">{description}</p>
 
-            {/* Contenedor de las opciones de tamaño. */}
-            <div className="size-selector">
+            {/* Contenedor de las opciones de tamaño; se asocia al aviso de error cuando se muestra. */}
+            <div
+                className="size-selector" /* clase del contenedor de tamaños */
+                aria-describedby={sizeError ? `product-${id}-size-error` : undefined} /* asocia el contenedor con el aviso de error */
+            >
                 {/* Recorre el objeto sizes y crea una opción por cada tamaño y precio. */}
                 {Object.entries(sizes).map(([size, price]) => (
                     /* Crea una opción de tamaño con clase según esté seleccionada. */
@@ -52,7 +68,9 @@ const ProductCard = ({
                                 setSelectedSize(size);
                             /* Cierra el condicional de selección. */
                             }
-                        }}
+                            /* Oculta el aviso de error al elegir un tamaño (validación en tiempo real). */
+                            setSizeError("");
+                        }} /* cierra el manejador de clic del tamaño */
                     >
                         {/* Muestra el nombre del tamaño. */}
                         <span>{size}</span>
@@ -65,18 +83,32 @@ const ProductCard = ({
             {/* Cierra el contenedor de tamaños. */}
             </div>
 
+            {/* Si se intentó agregar sin elegir tamaño, muestra el mensaje de error accesible. */}
+            {sizeError && (
+                /* Mensaje con role="alert" para anunciarlo a lectores de pantalla. */
+                <small id={`product-${id}-size-error`} className="error-text" role="alert">
+                    {/* Texto del aviso de error del tamaño. */}
+                    {sizeError}
+                {/* Cierra el aviso de error del tamaño. */}
+                </small>
+            )}
+            {/* Cierra el condicional del aviso de error. */}
+
             {/* Botón para agregar el producto al carrito. */}
             <Button
                 /* Al hacer clic envía el tamaño elegido y luego limpia la selección. */
                 onClick={() => {
-                    /* Solo actúa si hay un tamaño seleccionado. */
-                    if(selectedSize !== null) {
-                        /* Avisa al componente padre con el tamaño elegido. */
-                        onButtonClick(selectedSize);
-                        /* Limpia la selección después de agregar el producto. */
-                        setSelectedSize(null);
-                    /* Cierra el condicional del botón. */
+                    /* Si no hay un tamaño seleccionado, muestra el aviso de error y no agrega. */
+                    if(selectedSize === null) {
+                        setSizeError("Seleccioná un tamaño antes de agregar al carrito."); // guarda el mensaje de error del tamaño
+                        return;
+                    /* Cierra el condicional de error del botón. */
                     }
+                    /* Limpia el aviso de error y avisa al padre con el tamaño elegido. */
+                    setSizeError("");
+                    onButtonClick(selectedSize);
+                    /* Limpia la selección después de agregar el producto. */
+                    setSelectedSize(null);
                 }}
                 /* Aplica la clase para estilizar el botón dentro de la tarjeta. */
                 className="product-card__button"

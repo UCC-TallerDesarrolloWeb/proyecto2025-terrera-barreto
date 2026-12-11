@@ -1,4 +1,11 @@
-// Exporta TextButton: un span con estilo de botón de texto que acepta clases y propiedades extra.
+/**
+ * Texto con estilo de botón para acciones dentro del encabezado.
+ * @method TextButton
+ * @param {Object} props - Propiedades del botón de texto.
+ * @param {React.ReactNode} props.children - Contenido a mostrar.
+ * @param {string} [props.className] - Clases extra para el botón.
+ * @return {JSX.Element} Span que funciona como botón de texto.
+ */
 export const TextButton = ({ children, className = "", ...props }) => (
     /* Crea el span que funciona como botón de texto. */
     <span
@@ -15,7 +22,13 @@ export const TextButton = ({ children, className = "", ...props }) => (
 // Cierra la declaración de TextButton.
 );
 
-// Exporta LogoText: un título h1 con estilo de logo.
+/**
+ * Título principal con estilo de logo.
+ * @method LogoText
+ * @param {Object} props - Propiedades del logo.
+ * @param {React.ReactNode} props.children - Texto del logo.
+ * @return {JSX.Element} Título h1 con estilo de logo.
+ */
 export const LogoText = ({ children }) => (
     /* Crea el elemento h1 con la clase "logo-text". */
     <h1 className="logo-text">

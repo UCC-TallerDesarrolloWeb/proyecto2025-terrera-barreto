@@ -11,8 +11,19 @@ const images = import.meta.glob("/src/assets/images/*", { // Carga todas las im�
     import: "default", // Toma la exportación por defecto de cada módulo de imagen.
 }); // Cierra la configuración del glob de imágenes.
 
+/**
+ * Devuelve la URL de una imagen del catálogo por su nombre de archivo.
+ * @method srcFor
+ * @param {string} name - Nombre del archivo de imagen.
+ * @return {string} URL pública de la imagen.
+ */
 const srcFor = (name) => images["/src/assets/images/" + name]; // Devuelve la URL de una imagen a partir de su nombre de archivo.
 
+/**
+ * Página de inicio con el carrusel promocional y el menú de pizzas.
+ * @method Home
+ * @return {JSX.Element} Página de inicio.
+ */
 const Home = () => { // Componente de la página de inicio: carrusel y menú de pizzas.
     const add = useCartStore((s) => s.add); // Acción del store para agregar un producto al carrito.
     const menuRef = useRef(null); // Referencia al sector del menú para poder desplazarse hasta él.
@@ -23,6 +34,11 @@ const Home = () => { // Componente de la página de inicio: carrusel y menú de 
     useEffect(() => { // Efecto que carga los productos cuando se monta la página.
         let cancelled = false; // Bandera para ignorar respuestas tardías si el componente se desmontó.
 
+        /**
+         * Obtiene los productos desde la API y actualiza el estado de la página.
+         * @method load
+         * @return {Promise<void>}
+         */
         const load = async () => { // Función asíncrona que realiza la petición de productos.
             try { // Intenta ejecutar la petición y el procesamiento.
                 const data = await fetchProducts(); // Espera a que la API devuelva los productos.
@@ -46,6 +62,13 @@ const Home = () => { // Componente de la página de inicio: carrusel y menú de 
         }; // Cierra la función de limpieza.
     }, []); // Arreglo vacío: el efecto se ejecuta una sola vez al montar.
 
+    /**
+     * Agrega al carrito el producto con el talle elegido.
+     * @method handleAddToCart
+     * @param {Object} product - Producto seleccionado.
+     * @param {string} selectedSize - Talle elegido por el usuario.
+     * @return {void}
+     */
     const handleAddToCart = (product, selectedSize) => { // Agrega al carrito el producto con el talle elegido.
         const price = product.sizes[selectedSize]; // Busca el precio correspondiente a ese talle.
         if (price == null) { // Si el talle no existe o no tiene precio asignado:
@@ -86,6 +109,7 @@ const Home = () => { // Componente de la página de inicio: carrusel y menú de 
                     >
                         {/* Texto visible del botón. */}
                         Pedir ahora
+                    {/* Cierra el botón "Pedir ahora". */}
                     </Button>
                 </div>
                 {/* Cierra el contenido textual del carrusel. */}
@@ -126,10 +150,11 @@ const Home = () => { // Componente de la página de inicio: carrusel y menú de 
                                 image={srcFor(product.image)}
                                 /* Al elegir un talle, agrega el producto al carrito. */
                                 onButtonClick={(selectedSize) => handleAddToCart(product, selectedSize)}
-                            />
-                        ))}
+                            /> /* cierra la tarjeta del producto */
+                        ))} {/* cierra el mapeo de productos */}
+                    {/* Cierra la grilla de productos. */}
                     </div>
-                )}
+                )} {/* cierra el condicional de productos */}
             </div>
             {/* Cierra la sección del menú. */}
         </Fragment>

@@ -10,6 +10,12 @@ import { useCartUI } from "@context/CartUIContext"; // Importa el contexto que a
 const TAX_RATE = 0.05; // Define la tasa de impuestos del 5%.
 const NAME_REGEX = /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ\s]+$/; // Expresión regular: sólo letras (con tildes y ñ) y espacios.
 
+/**
+ * Valida el nombre y apellido del cliente.
+ * @method validateName
+ * @param {string} value - Texto ingresado en el campo nombre.
+ * @return {string} Mensaje de error o cadena vacía si es válido.
+ */
 const validateName = (value) => { // Valida el nombre y apellido del cliente.
     const trimmed = value.trim(); // Quita los espacios al inicio y al final del texto.
     if (!trimmed) return "Ingresá tu nombre y apellido."; // Si está vacío, devuelve el error correspondiente.
@@ -19,6 +25,12 @@ const validateName = (value) => { // Valida el nombre y apellido del cliente.
     return ""; // Si pasa la validación, devuelve una cadena vacía (sin error).
 }; // Cierra la función validateName.
 
+/**
+ * Valida la dirección de entrega.
+ * @method validateAddress
+ * @param {string} value - Texto ingresado en el campo dirección.
+ * @return {string} Mensaje de error o cadena vacía si es válido.
+ */
 const validateAddress = (value) => { // Valida la dirección de entrega.
     const trimmed = value.trim(); // Quita los espacios al inicio y al final del texto.
     if (!trimmed) return "Ingresá tu dirección."; // Si está vacía, devuelve el error correspondiente.
@@ -27,6 +39,11 @@ const validateAddress = (value) => { // Valida la dirección de entrega.
     return ""; // Si pasa la validación, devuelve una cadena vacía (sin error).
 }; // Cierra la función validateAddress.
 
+/**
+ * Carrito con listado de productos, totales y formulario de compra.
+ * @method Cart
+ * @return {JSX.Element} Panel del carrito.
+ */
 const Cart = () => { // Componente del carrito y del formulario de compra.
     const { pathname } = useLocation(); // Obtiene la ruta actual para saber si estamos en /purchases.
     const { closeCart } = useCartUI(); // Obtiene la acción que cierra el panel del carrito.
@@ -60,23 +77,51 @@ const Cart = () => { // Componente del carrito y del formulario de compra.
     const hasErrors = // Indica si alguno de los campos tiene errores.
         Boolean(errors.name) || Boolean(errors.address) || Boolean(errors.payment); // Convierte los mensajes en booleanos y los combina con OR.
 
+    /**
+     * Indica si debe mostrarse el error de un campo.
+     * @method showError
+     * @param {string} field - Nombre del campo (name, address o payment).
+     * @return {string} Mensaje de error si corresponde; si no, cadena vacía.
+     */
     const showError = (field) => // Define cuándo se muestra el error de un campo.
         Boolean(touched[field] || submitAttempt) && errors[field]; // Sólo si se tocó el campo o se intentó enviar el formulario.
 
+    /**
+     * Marca un campo como tocado para recién entonces mostrar su error.
+     * @method markTouched
+     * @param {string} field - Nombre del campo que se tocó.
+     * @return {void}
+     */
     const markTouched = (field) => // Marca un campo como tocado.
         setTouched((prev) => ({ ...prev, [field]: true })); // Copia el estado y pone en true ese campo.
 
+    /**
+     * Pasa del listado de productos al formulario de compra.
+     * @method onConfirmProducts
+     * @return {void}
+     */
     const onConfirmProducts = () => { // Pasa del listado de productos al formulario de compra.
         if (!items.length) return; // No hace nada si el carrito está vacío.
         setShowForm(true); // Muestra el formulario de compra.
     }; // Cierra la función onConfirmProducts.
 
+    /**
+     * Vuelve del formulario al listado de productos.
+     * @method onBack
+     * @return {void}
+     */
     const onBack = () => { // Vuelve del formulario al listado de productos.
         setShowForm(false); // Oculta el formulario.
         setSubmitAttempt(false); // Reinicia el registro de envío intentado.
         setTouched({}); // Limpia los campos marcados como tocados.
     }; // Cierra la función onBack.
 
+    /**
+     * Valida el formulario, guarda la compra y redirige a Mis compras.
+     * @method onSubmit
+     * @param {Event} e - Evento de envío del formulario.
+     * @return {void}
+     */
     const onSubmit = (e) => { // Maneja el envío del formulario de compra.
         e.preventDefault(); // Evita que la página se recargue al enviar.
         setSubmitAttempt(true); // Marca que se intentó enviar para poder mostrar todos los errores.
@@ -129,6 +174,7 @@ const Cart = () => { // Componente del carrito y del formulario de compra.
                     <div className="cart-message">
                         {/* Texto informativo del carrito vacío. */}
                         Tu carrito está vacío
+                    {/* Cierra el contenedor del mensaje de carrito vacío. */}
                     </div>
                 )}
                 {/* Cierra el condicional del carrito vacío. */}
@@ -224,6 +270,7 @@ const Cart = () => { // Componente del carrito y del formulario de compra.
                                 <small id={`${nameId}-error`} className="error-text" role="alert">
                                     {/* Texto del error de validación del nombre. */}
                                     {errors.name}
+                                {/* Cierra el mensaje de error del nombre. */}
                                 </small>
                             )}
                             {/* Cierra el condicional del error de nombre. */}
@@ -264,6 +311,7 @@ const Cart = () => { // Componente del carrito y del formulario de compra.
                                 <small id={`${addressId}-error`} className="error-text" role="alert">
                                     {/* Texto del error de validación de la dirección. */}
                                     {errors.address}
+                                {/* Cierra el mensaje de error de la dirección. */}
                                 </small>
                             )}
                             {/* Cierra el condicional del error de dirección. */}
@@ -353,6 +401,7 @@ const Cart = () => { // Componente del carrito y del formulario de compra.
                                 <small id="payment-error" className="error-text" role="alert">
                                     {/* Texto del error de validación del pago. */}
                                     {errors.payment}
+                                {/* Cierra el mensaje de error del pago. */}
                                 </small>
                             )}
                             {/* Cierra el condicional del error de pago. */}
@@ -381,6 +430,7 @@ const Cart = () => { // Componente del carrito y del formulario de compra.
                                     <Button type="submit" isWhite={true}>
                                         {/* Texto del botón de compra. */}
                                         Comprar
+                                    {/* Cierra el botón de compra. */}
                                     </Button>
                                 </div>
                                 {/* Cierra el contenedor de botones. */}

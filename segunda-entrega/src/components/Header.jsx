@@ -9,7 +9,11 @@ import { useCartCount } from "@store/cartStore";
 // Importa el hook que abre el carrito desde el contexto de la interfaz.
 import { useCartUI } from "@context/CartUIContext";
 
-// Declara el componente Header, la cabecera de la página.
+/**
+ * Cabecera con acceso al carrito, logo y navegación entre Home y Compras.
+ * @method Header
+ * @return {JSX.Element} Encabezado de la página.
+ */
 const Header = () => {
     // Obtiene la función para cambiar de ruta.
     const navigate = useNavigate();

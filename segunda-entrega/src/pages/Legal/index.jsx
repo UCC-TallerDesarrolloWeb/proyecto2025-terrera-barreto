@@ -27,6 +27,11 @@ const policies = { // Objeto con el contenido de cada política legal disponible
     }, // Cierra la política de cookies.
 }; // Cierra el objeto de políticas.
 
+/**
+ * Página legal que muestra la política indicada en la URL.
+ * @method Legal
+ * @return {JSX.Element} Política legal o mensaje de página no encontrada.
+ */
 const Legal = () => { // Componente que muestra la política indicada en la URL.
     const { slug } = useParams(); // Lee el parámetro de la ruta (terminos, privacidad o cookies).
     const policy = policies[slug]; // Busca la política que coincida con ese slug.

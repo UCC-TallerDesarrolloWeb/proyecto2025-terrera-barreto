@@ -4,6 +4,11 @@ import PageLayout from "@/layout/PageLayout"; // importa el layout común de las
 import Purchases from "@pages/Purchases"; // importa la página de compras
 import Legal from "@pages/Legal"; // importa la página de textos legales
 
+/**
+ * Componente principal que define las rutas de la aplicación.
+ * @method App
+ * @return {JSX.Element} Aplicación con el enrutador y las rutas.
+ */
 const App = () => ( // define el componente principal que arma las rutas
     // habilita el enrutamiento en el navegador
     <BrowserRouter>

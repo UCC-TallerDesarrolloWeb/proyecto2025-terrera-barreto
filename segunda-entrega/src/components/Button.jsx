@@ -1,4 +1,13 @@
-// Declara el componente Button y recibe isWhite, withBorder, className (vacío por defecto), children y el resto en props.
+/**
+ * Botón reutilizable con variantes de color y borde.
+ * @method Button
+ * @param {Object} props - Propiedades del botón.
+ * @param {boolean} [props.isWhite] - Aplica la variante blanca.
+ * @param {boolean} [props.withBorder] - Agrega borde al botón.
+ * @param {string} [props.className] - Clases extra para el botón.
+ * @param {React.ReactNode} props.children - Contenido del botón.
+ * @return {JSX.Element} Elemento button listo para usar.
+ */
 const Button = ({ isWhite, withBorder, className = "", children, ...props }) => {
     // Crea el arreglo con las clases CSS que tendrá el botón.
     const classes = [

@@ -2,6 +2,13 @@ import { createContext, useContext, useMemo, useState } from "react"; // importa
 
 const CartUIContext = createContext(null); // crea el contexto con valor inicial nulo
 
+/**
+ * Proveedor que comparte el estado de visibilidad del carrito con toda la app.
+ * @method CartUIProvider
+ * @param {Object} props - Propiedades del proveedor.
+ * @param {React.ReactNode} props.children - Componentes hijos que consumen el contexto.
+ * @return {JSX.Element} Proveedor con el valor del contexto.
+ */
 export const CartUIProvider = ({ children }) => { // define el proveedor que recibe los componentes hijos
     const [showCart, setShowCart] = useState(false); // guarda si el carrito debe mostrarse
 
@@ -24,6 +31,11 @@ export const CartUIProvider = ({ children }) => { // define el proveedor que rec
     ); // cierra el retorno
 }; // cierra el proveedor
 
+/**
+ * Hook para consumir el estado de la interfaz del carrito.
+ * @method useCartUI
+ * @return {Object} Estado y funciones para abrir y cerrar el carrito.
+ */
 // eslint-disable-next-line react-refresh/only-export-components
 export const useCartUI = () => { // define el hook para consumir el contexto del carrito
     const context = useContext(CartUIContext); // lee el valor del contexto

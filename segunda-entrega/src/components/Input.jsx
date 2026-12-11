@@ -1,4 +1,11 @@
-// Declara Input: recibe error, className (vacío por defecto) y el resto de propiedades en props.
+/**
+ * Campo de formulario reutilizable con estado de error accesible.
+ * @method Input
+ * @param {Object} props - Propiedades del input.
+ * @param {string} [props.error] - Mensaje de error; si existe, marca el campo como inválido.
+ * @param {string} [props.className] - Clases extra para el input.
+ * @return {JSX.Element} Elemento input listo para usar.
+ */
 const Input = ({ error, className = "", ...props }) => {
     // Arma las clases: base, clase de error si hay error y la clase recibida.
     const classes = ["input", error ? "input--error" : "", className]

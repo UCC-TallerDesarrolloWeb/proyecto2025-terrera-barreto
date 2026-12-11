@@ -1,24 +1,44 @@
-# Logs
+# Indica a Git qué archivos y carpetas no debe versionar.
+
+# Carpeta de registros (logs) de la aplicación.
 logs
+# Cualquier archivo de log.
 *.log
+# Log de depuración de npm.
 npm-debug.log*
+# Log de depuración de yarn.
 yarn-debug.log*
+# Log de errores de yarn.
 yarn-error.log*
+# Log de depuración de pnpm.
 pnpm-debug.log*
+# Log de depuración de lerna.
 lerna-debug.log*
 
+# Dependencias instaladas (no se suben al repositorio).
 node_modules
+# Resultado de la compilación de Vite.
 dist
+# Resultado de la compilación del modo SSR.
 dist-ssr
+# Archivos de configuración local.
 *.local
 
-# Editor directories and files
+# Carpeta de configuración de VS Code.
 .vscode/*
+# Exceptúa la lista de extensiones recomendadas de VS Code.
 !.vscode/extensions.json
+# Carpeta de configuración de IntelliJ.
 .idea
+# Archivo que macOS crea automáticamente.
 .DS_Store
+# Archivo de solución de Visual Studio.
 *.suo
+# Archivos de proyecto de Visual Studio.
 *.ntvs*
+# Archivo de proyecto de Node.js para Visual Studio.
 *.njsproj
+# Archivo de solución de Visual Studio.
 *.sln
+# Archivos temporales de editores (terminan en "~" o ".swp").
 *.sw?

@@ -5,6 +5,11 @@ import { Outlet } from "react-router-dom"; // importa el componente que muestra 
 import Cart from "@components/Cart"; // importa el carrito
 import { useCartUI } from "@context/CartUIContext"; // importa el hook del estado de la interfaz del carrito
 
+/**
+ * Layout común con cabecera, contenido de la ruta activa, pie y carrito.
+ * @method PageLayout
+ * @return {JSX.Element} Estructura compartida por las páginas.
+ */
 const PageLayout = () => { // define el layout compartido por las páginas
     const { showCart } = useCartUI(); // lee si el carrito debe mostrarse
 

@@ -30,4 +30,16 @@ export default defineConfig([ // exporta la configuración principal de ESLint
       }, // cierra las opciones del analizador
     }, // cierra las opciones del lenguaje
   }, // cierra el bloque de configuración
+  { // configura los archivos de test con los globales de Jest
+    files: ['src/__tests__/**/*.{js,jsx}'], // aplica este bloque a los tests
+    languageOptions: { // amplía las opciones del lenguaje
+      globals: { ...globals.browser, ...globals.jest, ...globals.node }, // navegador + Jest + Node
+    }, // cierra las opciones del lenguaje
+  }, // cierra el bloque de tests
+  { // configura los archivos CommonJS (Babel, Jest y mocks)
+    files: ['**/*.cjs'], // aplica este bloque a los archivos .cjs
+    languageOptions: { // habilita los globales de Node
+      globals: globals.node, // reconoce require, module, __dirname, etc.
+    }, // cierra las opciones del lenguaje
+  }, // cierra el bloque de archivos CommonJS
 ]) // cierra la configuración exportada

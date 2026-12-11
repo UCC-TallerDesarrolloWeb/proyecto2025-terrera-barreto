@@ -1,4 +1,10 @@
-// Declara PageContainer, un contenedor que recibe el contenido de la página en children.
+/**
+ * Contenedor general que envuelve el contenido de cada página.
+ * @method PageContainer
+ * @param {Object} props - Propiedades del contenedor.
+ * @param {React.ReactNode} props.children - Contenido de la página.
+ * @return {JSX.Element} Contenedor de la página.
+ */
 const PageContainer = ({ children }) => (
     /* Crea un div con la clase "page-container" para envolver la página. */
     <div className="page-container">
