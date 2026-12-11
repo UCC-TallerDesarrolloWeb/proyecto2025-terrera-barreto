@@ -1,11 +1,11 @@
 import { Fragment, useEffect, useRef, useState } from "react"; // Importa React y los hooks Fragment, useEffect, useRef y useState.
 import Button from "@components/Button"; // Importa el botón reutilizable.
-import CarouselImage from "@assets/images/carousel_pizza.png"; // Importa la imagen promocional del carrusel.
+import CarouselImage from "@assets/imagenes/carousel_pizza.png"; // Importa la imagen promocional del carrusel.
 import ProductCard from "@components/ProductCard"; // Importa la tarjeta que muestra cada producto.
 import { useCartStore } from "@store/cartStore"; // Importa el store global del carrito.
 import { fetchProducts } from "@api/products"; // Importa la función que trae los productos desde la API.
 
-const images = import.meta.glob("/src/assets/images/*", { // Carga todas las imágenes de assets como URLs.
+const images = import.meta.glob("/src/assets/imagenes/*", { // Carga todas las imágenes de assets como URLs.
     eager: true, // Carga las imágenes de inmediato, sin esperar a que se pidan.
     query: "?url", // Solicita la URL pública de cada archivo.
     import: "default", // Toma la exportación por defecto de cada módulo de imagen.
@@ -17,7 +17,7 @@ const images = import.meta.glob("/src/assets/images/*", { // Carga todas las im�
  * @param {string} name - Nombre del archivo de imagen.
  * @return {string} URL pública de la imagen.
  */
-const srcFor = (name) => images["/src/assets/images/" + name]; // Devuelve la URL de una imagen a partir de su nombre de archivo.
+const srcFor = (name) => images["/src/assets/imagenes/" + name]; // Devuelve la URL de una imagen a partir de su nombre de archivo.
 
 /**
  * Página de inicio con el carrusel promocional y el menú de pizzas.

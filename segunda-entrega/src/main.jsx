@@ -4,7 +4,7 @@ import "@styles/index.scss"; // carga los estilos base
 import "@styles/components.scss"; // carga los estilos de los componentes
 import "@styles/pages.scss"; // carga los estilos de las páginas
 import { CartUIProvider } from "@context/CartUIContext"; // importa el proveedor del estado de la interfaz del carrito
-import App from "./App"; // importa el componente principal de la aplicación
+import App from "@/App"; // importa el componente principal de la aplicación con alias
 
 const rootElement = document.getElementById("root"); // busca en el HTML el contenedor con id "root"
 

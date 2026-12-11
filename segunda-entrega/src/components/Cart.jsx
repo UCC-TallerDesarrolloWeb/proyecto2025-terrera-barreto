@@ -242,6 +242,8 @@ const Cart = () => { // Componente del carrito y del formulario de compra.
                                 id={nameId}
                                 /* Tipo de input de texto. */
                                 type="text"
+                                /* Ancho del campo en caracteres. */
+                                size={40}
                                 /* Texto de ejemplo cuando el campo está vacío. */
                                 placeholder="John Doe"
                                 /* Valor controlado por el estado name. */
@@ -283,6 +285,8 @@ const Cart = () => { // Componente del carrito y del formulario de compra.
                                 id={addressId}
                                 /* Tipo de input de texto. */
                                 type="text"
+                                /* Ancho del campo en caracteres. */
+                                size={50}
                                 /* Texto de ejemplo cuando el campo está vacío. */
                                 placeholder="Av. Siempre Viva 123"
                                 /* Valor controlado por el estado address. */

@@ -55,7 +55,7 @@ const Header = () => {
                 /* Cierra la etiqueta de apertura del div. */
             >
                 {/* Muestra la imagen del logo. */}
-                <img src="/images/logo.png" alt={"Mmmenú logo"}/>
+                <img src="/imagenes/logo.png" alt={"Mmmenú logo"}/>
                 {/* Muestra el texto del logo con estilo de título. */}
                 <LogoText>
                     {/* Contenido textual del logo. */}

@@ -3,7 +3,7 @@ const pizzas = [
         id: 1,
         name: "Muzzarella",
         description: "Queso fundido, masa crocante.",
-        image: "./src/assets/images/muzzarella.png",
+        image: "./src/assets/imagenes/muzzarella.png",
         sizes: {
             S: 100,
             M: 130,
@@ -14,7 +14,7 @@ const pizzas = [
         id: 2,
         name: "Fugazzeta",
         description: "Cebolla caramelizada y mucho queso.",
-        image: "./src/assets/images/fugazzeta.png",
+        image: "./src/assets/imagenes/fugazzeta.png",
         sizes: {
             S: 110,
             M: 145,
@@ -25,7 +25,7 @@ const pizzas = [
         id: 3,
         name: "Margarita",
         description: "Tomate, mozzarella y albahaca.",
-        image: "./src/assets/images/margarita.png",
+        image: "./src/assets/imagenes/margarita.png",
         sizes: {
             S: 95,
             M: 125
@@ -35,7 +35,7 @@ const pizzas = [
         id: 4,
         name: "Jamón y Queso",
         description: "Jamón jugoso y queso derretido.",
-        image: "./src/assets/images/jyq.png",
+        image: "./src/assets/imagenes/jyq.png",
         sizes: {
             S: 120,
             M: 150,
@@ -46,7 +46,7 @@ const pizzas = [
         id: 5,
         name: "Pepperoni",
         description: "Rodajas picantes y crujientes de pepperoni.",
-        image: "./src/assets/images/pepperoni.png",
+        image: "./src/assets/imagenes/pepperoni.png",
         sizes: {
             S: 130,
             M: 165,
@@ -57,7 +57,7 @@ const pizzas = [
         id: 6,
         name: "Bacon",
         description: "Bacon ahumado, bien crocante.",
-        image: "./src/assets/images/bacon.png",
+        image: "./src/assets/imagenes/bacon.png",
         sizes: {
             S: 115,
             M: 140

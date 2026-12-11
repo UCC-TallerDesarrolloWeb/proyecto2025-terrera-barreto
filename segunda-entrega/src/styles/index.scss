@@ -33,3 +33,10 @@ body {
   }
 // Cierra las reglas generales del cuerpo.
 }
+
+// Selecciona el contenedor raíz donde React monta la aplicación.
+#root {
+// Ocupa al menos el alto completo de la ventana.
+  min-height: 100vh;
+// Cierra las reglas del contenedor raíz.
+}
