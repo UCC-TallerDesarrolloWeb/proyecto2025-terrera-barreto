@@ -4,20 +4,7 @@ import CarouselImage from "@assets/imagenes/carousel_pizza.png"; // Importa la i
 import ProductCard from "@components/ProductCard"; // Importa la tarjeta que muestra cada producto.
 import { useCartStore } from "@store/cartStore"; // Importa el store global del carrito.
 import { fetchProducts } from "@api/products"; // Importa la función que trae los productos desde la API.
-
-const images = import.meta.glob("/src/assets/imagenes/*", { // Carga todas las imágenes de assets como URLs.
-    eager: true, // Carga las imágenes de inmediato, sin esperar a que se pidan.
-    query: "?url", // Solicita la URL pública de cada archivo.
-    import: "default", // Toma la exportación por defecto de cada módulo de imagen.
-}); // Cierra la configuración del glob de imágenes.
-
-/**
- * Devuelve la URL de una imagen del catálogo por su nombre de archivo.
- * @method srcFor
- * @param {string} name - Nombre del archivo de imagen.
- * @return {string} URL pública de la imagen.
- */
-const srcFor = (name) => images["/src/assets/imagenes/" + name]; // Devuelve la URL de una imagen a partir de su nombre de archivo.
+import { imageUrl } from "@utils/productImages"; // Importa la función que resuelve las imágenes del catálogo.
 
 /**
  * Página de inicio con el carrusel promocional y el menú de pizzas.
@@ -81,7 +68,7 @@ const Home = () => { // Componente de la página de inicio: carrusel y menú de 
             name: product.name, // Nombre del producto.
             size: selectedSize, // Talle seleccionado.
             price, // Precio correspondiente al talle.
-            image: srcFor(product.image), // URL pública de la imagen del producto.
+            image: product.image, // Nombre del archivo de imagen del producto.
         }); // Cierra el objeto que se agrega al carrito.
 
         alert(`${product.name} (${selectedSize}) agregada al carrito`); // Confirma al usuario la adición.
@@ -147,7 +134,7 @@ const Home = () => { // Componente de la página de inicio: carrusel y menú de 
                                 /* Pasa todas las propiedades del producto. */
                                 {...product}
                                 /* Reemplaza el nombre de imagen por su URL pública. */
-                                image={srcFor(product.image)}
+                                image={imageUrl(product.image)}
                                 /* Al elegir un talle, agrega el producto al carrito. */
                                 onButtonClick={(selectedSize) => handleAddToCart(product, selectedSize)}
                             /> /* cierra la tarjeta del producto */

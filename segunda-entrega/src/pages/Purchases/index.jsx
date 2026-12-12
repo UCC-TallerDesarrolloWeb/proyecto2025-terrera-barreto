@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react"; // Importa los hooks useEffect, useMemo y useState de React.
 import { readPurchases } from "@/utils/purchasesStorage"; // Importa la función que lee las compras guardadas.
+import { imageUrl, imageUrlByName } from "@utils/productImages"; // Importa las funciones que resuelven las imágenes del catálogo.
 
 /**
  * Página que muestra el historial de compras guardadas.
@@ -84,7 +85,7 @@ const Purchases = () => { // Componente que muestra el historial de compras.
                                     // Fila del producto; la clave combina ids, talle e índice.
                                     <div className="purchase-card__item" key={`${p.id}-${it.id}-${it.size}-${idx}`}>
                                         {/* Miniatura del producto con texto alternativo. */}
-                                        <img className="purchase-card__thumb" src={it.image} alt={it.name} />
+                                        <img className="purchase-card__thumb" src={imageUrlByName(it.name) || imageUrl(it.image)} alt={it.name} />
                                         {/* Nombre, talle y cantidad del producto. */}
                                         <div className="purchase-card__item-info">
                                             {/* Nombre del producto. */}

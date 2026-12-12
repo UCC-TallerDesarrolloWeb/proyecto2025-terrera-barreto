@@ -131,7 +131,7 @@ Reimplementación de **Mmmenú** como **SPA** con **React + JavaScript (JSX)** y
 ### Estructura del proyecto
 /src
 - /api             # fetchProducts (servicio mockeado con json-server)
-- /assets/images   # imágenes de productos y UI
+- /assets/imagenes # imágenes de productos y UI
 - /components      # UI reutilizable (Button, Input, ProductCard, Badge, Typography, etc.)
 - /context         # CartUIContext (abrir/cerrar carrito con useContext)
 - /data            # db.json (datos de productos para json-server)
@@ -139,7 +139,8 @@ Reimplementación de **Mmmenú** como **SPA** con **React + JavaScript (JSX)** y
 - /pages           # Home, Purchases, Legal
 - /store           # cartStore.js (Zustand + persist)
 - /styles          # index.scss, components.scss, pages.scss
-- /utils           # purchasesStorage.js (historial)
+- /utils           # purchasesStorage.js (historial) y productImages.js (imágenes)
+- /__tests__       # Tests de componentes (Jest + React Testing Library)
 - App.jsx
 - main.jsx
 
@@ -196,6 +197,8 @@ Reimplementación de **Mmmenú** como **SPA** con **React + JavaScript (JSX)** y
 | `npm run build` | Build de producción |
 | `npm run preview` | Previsualización del build |
 | `npm run lint` | Análisis con ESLint |
+| `npm run test` | Ejecuta los tests con Jest |
+| `npm run test:watch` | Ejecuta los tests en modo watch |
 
 ### Cómo ejecutar
 1. Instalar dependencias:

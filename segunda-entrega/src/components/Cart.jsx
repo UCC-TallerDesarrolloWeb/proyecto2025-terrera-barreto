@@ -6,6 +6,7 @@ import Button from "@components/Button"; // Importa el componente Button reutili
 import { addPurchase } from "@utils/purchasesStorage"; // Importa la función que guarda la compra en el almacenamiento local.
 import { useLocation } from "react-router-dom"; // Importa el hook que entrega la ruta actual.
 import { useCartUI } from "@context/CartUIContext"; // Importa el contexto que abre y cierra el carrito.
+import { imageUrl, imageUrlByName } from "@utils/productImages"; // Importa las funciones que resuelven las imágenes del catálogo.
 
 const TAX_RATE = 0.05; // Define la tasa de impuestos del 5%.
 const NAME_REGEX = /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ\s]+$/; // Expresión regular: sólo letras (con tildes y ñ) y espacios.
@@ -190,7 +191,7 @@ const Cart = () => { // Componente del carrito y del formulario de compra.
                                 // Contenedor del producto; la clave combina id y talle.
                                 <div className="cart-product" key={`${item.id}-${item.size}`}>
                                     {/* Imagen del producto con texto alternativo para accesibilidad. */}
-                                    <img src={item.image} alt={item.name} className="cart-product__image" />
+                                    <img src={imageUrlByName(item.name) || imageUrl(item.image)} alt={item.name} className="cart-product__image" />
                                     {/* Datos del producto: nombre y talle. */}
                                     <div className="cart-product__info">
                                         {/* Nombre del producto. */}
